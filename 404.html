@@ -9,10 +9,28 @@
     <link rel="icon" type="image/png" href="/sephora-backoffice/favicon-bf.png" />
     <link rel="apple-touch-icon" href="/sephora-backoffice/favicon-bf.png" />
     <meta name="apple-mobile-web-app-title" content="BF בק אופיס" />
-    <script type="module" crossorigin src="/sephora-backoffice/assets/index-B_DSGwgS.js"></script>
+    <script type="module" crossorigin src="/sephora-backoffice/assets/index-BL5qYYCZ.js"></script>
     <link rel="stylesheet" crossorigin href="/sephora-backoffice/assets/index-BBATabTd.css">
   </head>
   <body>
     <div id="root"></div>
+    <!-- 🧯 02/12/2026 — שגיאה **לפני** ש-React עולה (למשל דפדפן ישן שלא מכיר משהו בקוד) = דף לבן. כאן: מציגים אותה. -->
+    <script>
+      (function () {
+        function show(msg) {
+          var r = document.getElementById('root');
+          if (!r || r.childElementCount) return;
+          r.innerHTML = '';
+          var d = document.createElement('div'); d.dir = 'rtl'; d.style.cssText = 'padding:20px;font-family:system-ui,Arial,sans-serif';
+          var h = document.createElement('h2'); h.textContent = '⚠️ הבק אופיס לא נטען'; d.appendChild(h);
+          var p = document.createElement('p'); p.textContent = 'צלמו את המסך ושלחו בצ\'אט.'; d.appendChild(p);
+          var pre = document.createElement('pre'); pre.style.cssText = 'white-space:pre-wrap;direction:ltr;text-align:left;background:#f6f6f6;padding:12px;font-size:12px';
+          pre.textContent = msg + '\n' + navigator.userAgent; d.appendChild(pre);
+          var b = document.createElement('button'); b.textContent = '🔄 רענון'; b.style.cssText = 'padding:10px 14px;font-size:15px'; b.onclick = function () { location.reload(); }; d.appendChild(b);
+          r.appendChild(d);
+        }
+        window.addEventListener('error', function (e) { setTimeout(function () { show(String((e && (e.message || (e.error && e.error.message))) || 'שגיאה')); }, 1500); });
+      })();
+    </script>
   </body>
 </html>
